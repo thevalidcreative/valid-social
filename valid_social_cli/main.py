@@ -438,7 +438,6 @@ def import_(
             try:
                 item = load()
                 chosen = choose_accounts(None, store, accounts, item.to or to or [])
-                due = parse_when(item.at, item.tz) if item.at and not draft else None
                 rendered = [
                     checks.render(
                         _with_options(item.post, [], [], [], accounts, "", None, False), a
@@ -452,7 +451,12 @@ def import_(
                     if p.blocking
                 ]
                 if not problems:
-                    good.append((name, rendered, item.post.options, due))
+                    options = item.post.options
+                    # Checked before the time, which may have passed since the first import.
+                    due = None
+                    if item.at and not draft and _not_there_yet(store, rendered, options):
+                        due = parse_when(item.at, item.tz)
+                    good.append((name, rendered, options, due))
             except ValidSocialError as exc:
                 problems = [f"{exc.message} {exc.hint or ''}".strip()]
             if problems:
@@ -471,7 +475,7 @@ def import_(
             )
             return BAD_INPUT
         queued = sum(1 for g in good if g[3])
-        ui.say(f"{queued} to queue, {len(good) - queued} to save as drafts.")
+        ui.say(f"{len(good)} posts pass the checks, {queued} of them to queue.")
         if queued and not dry_run and not yes:
             if not ui.interactive:
                 raise UsageProblem(
@@ -505,13 +509,9 @@ def _sources(source: Path) -> list[tuple[str, Callable[[], Draft]]]:
     return [(source.name, lambda: read_markdown(source))]
 
 
-def _import_one(
-    store: Store,
-    rendered: list[checks.Rendered],
-    options: Options,
-    due: datetime | None,
-    dry_run: bool,
-) -> dict[str, Any]:
+def _not_there_yet(
+    store: Store, rendered: list[checks.Rendered], options: Options
+) -> list[tuple[checks.Rendered, str]]:
     targets = []
     for r in rendered:
         mark = checks.fingerprint(r.parts, options)
@@ -521,6 +521,17 @@ def _import_one(
         )
         if not known:
             targets.append((r, mark))
+    return targets
+
+
+def _import_one(
+    store: Store,
+    rendered: list[checks.Rendered],
+    options: Options,
+    due: datetime | None,
+    dry_run: bool,
+) -> dict[str, Any]:
+    targets = _not_there_yet(store, rendered, options)
     if not targets:
         return {"result": "already_there"}
     result = "queued" if due else "draft"
@@ -568,11 +579,12 @@ def queue(as_json: Json = False) -> None:
     ui = UI(as_json)
     with closing(Store()) as store:
         found = store.deliveries(
-            "p.draft = 0 AND ((d.status = 'waiting' AND p.due_at IS NOT NULL)"
-            " OR d.status IN ('needs_you', 'missed', 'uncertain') OR d.retry_at IS NOT NULL)"
+            "p.draft = 0 AND d.status IN ('waiting', 'needs_you', 'missed', 'uncertain')"
         )
         _list(ui, found, empty="The queue is empty. Add to it with: valid-social post --at ...")
-        if any(d.status == "waiting" for d in found):
+        for number in sorted({d.post_id for d in found if d.status == "waiting" and not d.due_at}):
+            ui.say(f"Post {number} was stopped early. Finish: valid-social publish {number}")
+        if any(d.status == "waiting" and d.due_at for d in found):
             _explain_queue(ui, store)
 
 

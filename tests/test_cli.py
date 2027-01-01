@@ -359,3 +359,26 @@ def test_usage_errors(cli):
     assert cli("nope").code == 2
     assert cli("show", "abc", "--json").json["ok"] is False
     assert cli("--version").out.startswith("valid-social ")
+
+
+def test_importing_again_after_the_time_has_passed(cli, mastodon, tmp_path, monkeypatch):
+    path = tmp_path / "posts.csv"
+    path.write_text("text,at\nHello,+2h\n")
+    assert cli("import", path, "--yes").code == 0
+    path.write_text("text,at\nHello,2001-01-01 09:00\n")
+    data = cli("import", path, "--yes", "--json").json
+    assert data["posts"][0]["result"] == "already_there"
+
+
+def test_accounts_not_reached_before_ctrl_c_can_be_finished(cli, mastodon, connect, web):
+    def stop(call):
+        raise KeyboardInterrupt
+
+    web.on("POST", r"https://a\.test/api/v1/statuses", stop)
+    connect("mastodon", "a", secrets={"access_token": "other-tok"}, server="https://a.test")
+    assert cli("post", "Hi", "--to", "a", "--to", "mastodon", "--yes").code == 130
+    listed = cli("queue").out
+    assert "Unclear" in listed
+    assert "valid-social publish 1" in listed
+    assert cli("publish", "1", "--yes").code == 0
+    assert len(web.sent("POST", STATUSES)) == 1
