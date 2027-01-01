@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valid Social: one post, every account you own</title>
+<meta name="description" content="Write a post once and publish it to your own accounts from the terminal, through each platform’s official API.">
+<link rel="canonical" href="https://validsocial.thevalidcreative.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://validsocial.thevalidcreative.com/">
+<meta property="og:title" content="Valid Social: one post, every account you own">
+<meta property="og:description" content="Write a post once and publish it to your own accounts from the terminal, through each platform’s official API.">
+<meta property="og:image" content="https://validsocial.thevalidcreative.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7d1f52">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<script type="module" src="/site.js"></script>
+<script type="module" src="/demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+<header class="wrap bar">
+<a class="name" href="/"><img src="/icon.svg" alt="" width="32" height="32">Valid Social</a>
+<nav aria-label="Main"><a class="opt" href="#get">Get Valid Social</a><a class="opt" href="https://www.thevalidcreative.com/projects/valid-social">Case study</a><a href="https://github.com/thevalidcreative/valid-social">GitHub</a><button type="button" data-theme-button hidden aria-label="Use dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></svg></button></nav>
+</header>
+<div class="wrap hero">
+<div><h1>One post, every account you own.</h1><p class="lead">Write it in your terminal. Valid Social checks it against each platform’s limits, shows you a preview, and publishes through the official APIs.</p><p class="acts"><a class="btn" href="#get">Get Valid Social</a><a class="btn line" href="https://github.com/thevalidcreative/valid-social">Source code</a></p></div>
+<section class="demo" aria-label="Try it">
+<label for="post">Your post</label>
+<textarea id="post" rows="4">Our winter market opens on Saturday 🎄 Come and say hello, try the cider and take home a print. https://example.com/market</textarea>
+<table class="plats"><caption class="sr">How the post fits each platform</caption><thead class="sr"><tr><th>Platform</th><th>Length</th><th>Result</th></tr></thead><tbody id="plats"></tbody></table>
+<p class="note">Counted the way the tool counts: X gives every link 23 characters and every emoji 2, Threads counts an emoji in bytes. Nothing you type leaves this page.</p>
+</section>
+</div>
+</div>
+<main id="main">
+<section><div class="wrap show side"><div><h2>It won’t post the same thing twice</h2><p>Each account gets its own result and link. If one fails, retry only that one. Ask for the same post again and it stops you, because a repeat is hard to take back.</p></div><figure class="shot"><pre class="term"><u>$</u> <b>valid-social post "Our winter market opens on
+    Saturday..." --to mastodon --yes</b>
+
+<i>✓</i> mastodon: Published  https://m.test/@me/1
+
+<u>$</u> <b>valid-social post "Our winter market opens on
+    Saturday..." --to mastodon --yes</b>
+
+Error: The same post is already published on
+'mastodon' (post 1).
+See it with: valid-social show 1. To post it a
+second time, add --again.</pre><figcaption>Output from the project’s own test server, not a live account.</figcaption></figure></div></section><section class="sunk"><div class="wrap"><div class="groups"><section class="group"><h2>Writing</h2><dl><div><dt>A version for each place</dt><dd>Keep the long text for LinkedIn and a short one for X, in the same post.</dd></div><div><dt>Threads</dt><dd>Split long text automatically, or mark the breaks yourself.</dd></div><div><dt>Pictures and video</dt><dd>Files are resized or converted to fit, described with alt text, and stripped of location data.</dd></div></dl></section><section class="group"><h2>Planning</h2><dl><div><dt>Drafts and a queue</dt><dd>Save an idea, or give it a time and a time zone.</dd></div><div><dt>Markdown and spreadsheets</dt><dd>Write a post as a file, or import a month of them from a CSV.</dd></div><div><dt>Profiles</dt><dd>Name a set of accounts and post to all of them at once.</dd></div></dl></section><section class="group"><h2>Staying in control</h2><dl><div><dt>Logins stay yours</dt><dd>Keys go to your system’s keychain and never to a server of ours.</dd></div><div><dt>Preview first</dt><dd>You confirm every post, unless a script says yes for you.</dd></div><div><dt>Works in scripts</dt><dd>Use <code>--json</code> and clear exit codes.</dd></div></dl></section></div></div></section><section><div class="wrap"><h2>Where it can post</h2><p class="lead soft">Official routes differ. These are the ones each platform allows for your own account.</p><div class="groups plat"><dl class="rows"><div><dt>Publishes for you</dt><dd>Bluesky, Mastodon, X, LinkedIn profiles, Threads, professional Instagram accounts, Facebook Pages and YouTube.</dd></div><div><dt>Prepares it, and you press publish</dt><dd>TikTok, personal Instagram and personal Facebook. They offer no suitable route for a tool like this, so it gets the text and files ready instead.</dd></div><div><dt>Costs money</dt><dd>X charged $0.015 a post, or $0.20 with a link, in January 2027. You pay X directly. The others are free, though most need you to register your own app.</dd></div></dl></div></div></section>
+<section id="get"><div class="wrap get"><div><h2>Get Valid Social</h2><ol><li><h3>Install Python 3.11 or newer, and pipx</h3><p>The newest version installs straight from GitHub.</p></li><li><h3>Install the tool</h3><div class="code"><pre class="term"><code>pipx install git+https://github.com/thevalidcreative/valid-social</code></pre><button type="button" data-copy hidden>Copy</button></div></li><li><h3>Connect Bluesky and try a post</h3><p>It’s the quickest to set up. Nothing is published during a dry run.</p><div class="code"><pre class="term"><code>valid-social account add bluesky
+valid-social post &quot;Hello from my terminal&quot; --dry-run</code></pre><button type="button" data-copy hidden>Copy</button></div></li></ol></div><div><h2>Before you start</h2><div class="status small"><p><strong>New and untested on real accounts.</strong> Every platform is tested against a simulation built from its official documentation, so send a small test post first.</p><p>The package on PyPI is still the old 0.1 version, which works differently. Use the command here.</p><p>Valid Social is free and open source under the MIT licence.</p></div><h3 class="lh">What it doesn’t do</h3><ul class="limits small"><li>Your computer must be on when a scheduled post is due.</li><li>Threads and Instagram need pictures that are already online.</li><li>It doesn’t reply, follow, like or message for you.</li><li>There’s no app or website to manage posts. It’s a terminal tool.</li></ul></div></div></section>
+</main>
+<footer><div class="wrap"><div><p><strong>Valid Social</strong> is made by <a href="https://www.thevalidcreative.com">The Valid Creative</a>.</p></div><nav aria-label="More projects"><ul><li><a href="https://www.thevalidcreative.com/projects/validflow">ValidFlow</a></li><li><a href="https://www.thevalidcreative.com/projects/validstart">ValidStart</a></li><li><a href="https://www.thevalidcreative.com/projects/validcheck">ValidCheck</a></li><li><a href="https://www.thevalidcreative.com/projects/validtrend">ValidTrend</a></li><li><a href="https://www.thevalidcreative.com/projects/validchat">ValidChat</a></li><li><a href="https://www.thevalidcreative.com/projects/validprompt">ValidPrompt</a></li></ul></nav></div></footer>
+</body>
+</html>
