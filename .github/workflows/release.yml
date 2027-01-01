@@ -1,16 +1,18 @@
 name: Publish Python Package For Valid-Social
 
+# Publishes to PyPI, so it only ever starts by hand from the Actions tab.
 on:
   workflow_dispatch:
     inputs:
       bump:
-        description: "Version bump type (patch, minor, major)"
+        description: "Version bump type"
+        type: choice
+        options: [patch, minor, major]
         required: true
         default: "patch"
 
 permissions:
   contents: write
-  packages: write
 
 jobs:
   release:
@@ -27,7 +29,15 @@ jobs:
           python-version: "3.13"
 
       - name: Install dependencies
-        run: pip install build twine bump-my-version
+        run: |
+          pip install build twine bump-my-version
+          pip install -e . --group dev
+
+      - name: Test before releasing
+        run: |
+          ruff check .
+          mypy
+          pytest
 
       - name: Configure Git identity
         run: |
@@ -36,17 +46,21 @@ jobs:
 
       - name: Bump version
         id: bump
+        env:
+          BUMP: ${{ inputs.bump }}
         run: |
-          bump-my-version bump ${{ github.event.inputs.bump }}
-          echo "version=$(bump-my-version show current_version)" >> $GITHUB_OUTPUT
+          bump-my-version bump "$BUMP"
+          echo "version=$(bump-my-version show current_version)" >> "$GITHUB_OUTPUT"
+
+      - name: Build package
+        run: |
+          python -m build
+          twine check dist/*
 
       - name: Push changes and tags
         run: |
           git push origin main
           git push origin --tags
-
-      - name: Build package
-        run: python -m build
 
       - name: Publish to PyPI
         env:
@@ -62,7 +76,7 @@ jobs:
           body: |
             🚀 **Valid-Social v${{ steps.bump.outputs.version }} Released**
 
-            **Version bump:** `${{ github.event.inputs.bump }}`
+            **Version bump:** `${{ inputs.bump }}`
 
             📦 [View on PyPI](https://pypi.org/project/valid-social/)
         env:
