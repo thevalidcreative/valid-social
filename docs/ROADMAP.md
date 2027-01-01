@@ -55,6 +55,8 @@ The complaint that [comes up most](https://planable.io/blog/schedule-social-medi
 
 ## Features, ranked
 
+"Done" means built and tested against simulated platforms. Nothing has been published to a real account yet.
+
 | # | Feature | Why | Status |
 | --- | --- | --- | --- |
 | 1 | Never post twice, with clear "might have been published" handling | One wrong retry is public | Done |
@@ -68,7 +70,7 @@ The complaint that [comes up most](https://planable.io/blog/schedule-social-medi
 | 9 | Posts in Markdown, batch import from CSV | Write in an editor, keep posts in Git | Done |
 | 10 | Several accounts and named groups | Work and personal | Done |
 | 11 | Assisted mode | The honest option where there is no official route | Done |
-| 12 | Simple results (likes, replies, reposts) | Where the API provides them | Done |
+| 12 | Simple results (likes, replies, reposts) | Useful where the API provides them: all but LinkedIn, Threads and TikTok | Done |
 
 ## Later
 
