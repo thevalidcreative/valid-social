@@ -271,4 +271,15 @@ This tool publishes a person's own content to their own accounts. Anything that 
 
 ## License
 
-[MIT](LICENSE). Made by Ibeh Precious (Valid): [X](https://x.com/thevalidcode), [LinkedIn](https://www.linkedin.com/in/thevalidcode/), thevalidcode@gmail.com
+[MIT](LICENSE)
+
+## Author
+
+Made by Ibeh Precious (The Valid Creative).
+
+- This project: [validsocial.thevalidcreative.com](https://validsocial.thevalidcreative.com)
+- Portfolio: [thevalidcreative.com](https://www.thevalidcreative.com)
+- GitHub: [thevalidcreative](https://github.com/thevalidcreative)
+- LinkedIn: [thevalidcreative](https://www.linkedin.com/in/thevalidcreative)
+- X: [yovalidcreative](https://x.com/yovalidcreative)
+- Email: thevalidcreative@gmail.com
