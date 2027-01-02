@@ -3,7 +3,7 @@ name = "valid-social"
 version = "0.1.7"
 description = "Publish your own posts to several social platforms from the terminal, through their official APIs."
 authors = [
-  { name = "Ibeh Precious (Valid)", email = "thevalidcode@gmail.com" }
+  { name = "Ibeh Precious (Valid)", email = "thevalidcreative@gmail.com" }
 ]
 readme = "README.md"
 license = "MIT"
